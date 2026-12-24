@@ -1,14 +1,17 @@
-# Render blueprint (Railway / Fly / any Docker host work the same way with the Dockerfile).
+# Render blueprint. This repo keeps the Java service in tomato-live/.
 services:
   - type: web
     name: tomato-live
+    branch: main
+    rootDir: tomato-live
     runtime: docker
+    autoDeployTrigger: checksPass
     healthCheckPath: /health
     envVars:
       - key: EVAL_HOOKS_ENABLED
         value: "true"
       - key: WEBHOOK_SECRET
-        value: whsec_aiopen_r2_test
+        generateValue: true
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_PASSWORD

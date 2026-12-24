@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+tomato-live/.env
+tomato-live/out/
+tomato-live/out-test/
+tomato-live/data/
+*.class
+.idea/
+*.iml
