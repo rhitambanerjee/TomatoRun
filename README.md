@@ -2,8 +2,6 @@
 
 Tomato Live is a Java 21 backend for restaurant orders, rider dispatch, payment callbacks, and live order tracking. It has no third-party runtime dependencies. The service includes a small HTTP router and JSON implementation.
 
-**Live demo:** [tomatorun-tomato-live.vercel.app](https://tomatorun-tomato-live.vercel.app) — deployment is currently unavailable (the URL returned HTTP 404 when checked on Dec 24, 2026). The API should respond at `/health` and interactive route docs at `/docs` after deployment.
-
 ## Quick start
 
 Requirements: JDK 21+, Bash, and Git. From the repository root:
