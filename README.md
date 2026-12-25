@@ -76,24 +76,6 @@ The support tools are named exactly `get_latest_order`, `get_order_status`, `get
 
 Orders follow `PLACED -> ACCEPTED -> READY -> PICKED_UP -> DELIVERED`; cancellation is available subject to role and current state. `POST /api/orders` requires an `Idempotency-Key`. See [ARCHITECTURE.md](ARCHITECTURE.md) for the data model, request flow, and trade-offs.
 
-## Configuration
-
-See [`.env.example`](.env.example) for local settings. Key variables:
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `8080` | HTTP listen port |
-| `JWT_SECRET` | generated at startup | Stable signing key for tokens that must survive restart |
-| `DATA_FILE` | `data/tomato-live.json` | Snapshot path; persistent volume required in hosting |
-| `WEBHOOK_SECRET` | test-only fallback in code; set explicitly for hosting | HMAC secret used to verify payment webhooks; Render generates one |
-| `ADMIN_EMAIL` | `admin@tomato.local` | Seeded admin email |
-| `ADMIN_PASSWORD` | generated at startup | Set locally or in hosting secrets to control admin login |
-| `EVAL_HOOKS_ENABLED` | `false` | Enables `POST /api/eval/actors`; keep disabled for a public production deployment |
-| `ANTHROPIC_API_KEY` | unset | Enables the optional Anthropic support planner |
-| `LLM_MODEL` | `claude-sonnet-5-5` | Model name sent to Anthropic when the planner is enabled |
-
-Additional dispatch, rate limit, webhook, and retention settings are in `tomato-live/src/main/java/com/tomato/Config.java`.
-
 ## AI usage log
 
 - The support feature can optionally call Anthropic Messages API when `ANTHROPIC_API_KEY` is configured. It can select only the five named support tools above; the deterministic support flow remains available without the key.
